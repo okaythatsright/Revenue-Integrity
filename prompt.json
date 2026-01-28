@@ -1,0 +1,203 @@
+{
+  "project_name": "Pipeline Truth Engine",
+  "tagline": "A self-correcting pipeline integrity system for sales managers",
+  "primary_objective": "Help sales managers detect forecast untruthfulness in CRM pipeline data and enforce corrective actions before revenue is reported upstream to executives.",
+  "target_users": [
+    "Sales Managers",
+    "Business Development Managers",
+    "Revenue Operations Leaders"
+  ],
+  "problem_statement": {
+    "description": "Sales managers are responsible for reporting revenue forecasts that are based on CRM data entered by reps. This data is often flawed due to optimism bias, poor pipeline hygiene, and lack of behavioral enforcement, resulting in unreliable forecasts that negatively impact executive decisions and investment planning.",
+    "core_failure": "CRMs record reported intent, not observed deal behavior."
+  },
+  "solution_overview": {
+    "description": "An AI-assisted pipeline integrity engine that analyzes deal behavior (not just stage), identifies forecast risk, and enforces corrective actions that must be completed before deals can remain in forecasted categories.",
+    "key_principle": "No insight without required action."
+  },
+  "non_goals": [
+    "This is not a replacement for a CRM",
+    "This is not a pure predictive forecasting model",
+    "This is not a rep surveillance or punishment tool"
+  ],
+  "personas": {
+    "sales_manager": {
+      "goals": [
+        "Report defensible revenue forecasts",
+        "Coach reps using objective signals",
+        "Reduce end-of-quarter forecast surprises"
+      ],
+      "pain_points": [
+        "Rep-entered data cannot be fully trusted",
+        "Pipeline reviews are subjective",
+        "Executives expect accuracy without visibility into deal quality"
+      ]
+    },
+    "executive": {
+      "goals": [
+        "Make company-wide decisions using reliable revenue data",
+        "Reduce investment risk",
+        "Increase confidence in sales reporting"
+      ]
+    }
+  },
+  "core_features": {
+    "pipeline_truth_scoring": {
+      "description": "Assign a Truth Score to each deal based on behavioral signals rather than reported stage confidence.",
+      "score_range": "0-100",
+      "score_bands": {
+        "80-100": "Revenue-credible",
+        "60-79": "At risk – intervention recommended",
+        "40-59": "Forecast risk",
+        "0-39": "Forecast theater"
+      }
+    },
+    "behavioral_signal_analysis": {
+      "signals": [
+        "Time in stage vs historical norm",
+        "Deal regressions",
+        "Close date changes",
+        "Stakeholder depth",
+        "Days since last meaningful activity",
+        "Rep historical forecast accuracy"
+      ]
+    },
+    "optimism_bias_adjustment": {
+      "description": "Adjust deal confidence using historical rep accuracy and behavior patterns rather than self-reported confidence."
+    },
+    "truth_correction_loop": {
+      "description": "Every detected risk must generate a required corrective action before a deal can remain forecasted.",
+      "enforcement_model": "No passive alerts"
+    }
+  },
+  "correction_framework": {
+    "risk_to_action_mapping": [
+      {
+        "risk": "Exceeded time in stage",
+        "required_actions": [
+          "Advance stage with new stakeholder added",
+          "Regress stage with justification",
+          "Recommit close date with evidence",
+          "Remove from forecast"
+        ]
+      },
+      {
+        "risk": "Multiple close date pushes",
+        "required_actions": [
+          "Log explicit blocker or objection",
+          "Add decision-maker",
+          "Accept AI-adjusted probability"
+        ]
+      },
+      {
+        "risk": "Single-threaded late-stage deal",
+        "required_actions": [
+          "Add economic buyer",
+          "Mark deal as single-threaded risk accepted",
+          "Downgrade forecast category"
+        ]
+      },
+      {
+        "risk": "Rep optimism bias detected",
+        "required_actions": [
+          "Provide evidence supporting confidence",
+          "Accept AI-adjusted probability as default"
+        ]
+      }
+    ]
+  },
+  "user_workflows": {
+    "manager_pipeline_review": [
+      "View flagged deals with Truth Scores",
+      "Inspect risk drivers in plain language",
+      "Trigger required corrective actions",
+      "Approve or override with justification"
+    ],
+    "rep_interaction": [
+      "Receive correction prompts",
+      "Select required action",
+      "Update deal data accordingly"
+    ],
+    "executive_reporting": [
+      "View CRM forecast vs AI-adjusted forecast",
+      "See forecast integrity delta",
+      "Review Truth Adoption Score"
+    ]
+  },
+  "key_outputs": {
+    "deal_truth_card": {
+      "fields": [
+        "Truth Score",
+        "Risk Drivers",
+        "Required Actions",
+        "Current Forecast Status"
+      ]
+    },
+    "forecast_integrity_summary": {
+      "fields": [
+        "CRM Forecast Total",
+        "AI-Adjusted Forecast Total",
+        "Variance Explanation"
+      ]
+    },
+    "truth_adoption_score": {
+      "description": "Measures how consistently teams correct flagged deals over time.",
+      "inputs": [
+        "Correction completion rate",
+        "Override frequency",
+        "Justification quality"
+      ]
+    }
+  },
+  "data_model": {
+    "deal": {
+      "id": "string",
+      "stage": "string",
+      "days_in_stage": "number",
+      "close_date_changes": "number",
+      "stakeholder_count": "number",
+      "economic_buyer_present": "boolean",
+      "last_activity_days": "number",
+      "rep_confidence": "number"
+    },
+    "rep": {
+      "id": "string",
+      "historical_forecast_accuracy": "number"
+    }
+  },
+  "ai_usage": {
+    "role": "Analysis and narrative explanation",
+    "inputs": [
+      "Deal behavioral data",
+      "Historical patterns",
+      "Manager-configured thresholds"
+    ],
+    "outputs": [
+      "Plain-English risk explanations",
+      "Correction recommendations",
+      "Executive-ready summaries"
+    ],
+    "constraints": [
+      "AI does not make final decisions",
+      "Managers retain override authority"
+    ]
+  },
+  "tech_stack_recommendation": {
+    "frontend": "React or lightweight web UI",
+    "backend": "Node.js or Python",
+    "ai_layer": "LLM-based analysis using structured prompts",
+    "storage": "Optional; demo version can be stateless",
+    "integrations": "Mock CRM data for demo; no live CRM write-back required"
+  },
+  "acceptance_criteria": [
+    "System flags forecast risk using behavioral signals",
+    "Each risk generates a required corrective action",
+    "User cannot proceed without selecting a correction path",
+    "Forecast credibility visibly improves after correction",
+    "Executives can view an adjusted, defensible forecast"
+  ],
+  "success_definition": {
+    "short_term": "Sales managers can confidently explain forecast variance",
+    "long_term": "CRM data quality and forecast reliability improve over time"
+  }
+}
